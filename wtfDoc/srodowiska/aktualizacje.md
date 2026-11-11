@@ -29,3 +29,11 @@
 - Do przebudowy lokalny WordPress korzysta z osobnej lokalnej bazy.
 - Podłączenie lokalnego WordPressa do produkcyjnej bazy jest technicznie możliwe, ale lokalne operacje od razu zmieniają produkcję. Różnice kodu, wtyczek i adresów mogą wpływać na działającą stronę.
 - Tunel zabezpiecza połączenie, ale nie izoluje zmian od produkcji.
+
+## 2026-11-11 — lokalny WordPress i uprawnienia
+
+- Lokalny WordPress 7.1.3 → 7.1.4 PL. update-db: wersja bazy 61833 już aktualna. User Role Editor 4.67 zainstalowany i aktywny; dodany do init-dev.sh. Panel: Użytkownicy → Edytor ról użytkownika. Nie nadano uprawnień edytora kontom.
+- Kopia przed zmianą: backups/wp-maintenance/20261111/database.sql i core.tar.gz (rdzeń wraz z konfiguracją, bez wp-content). Chronić kopie jako prywatne. Automatycznie odświeżono tłumaczenia URE, Paynow, WooCommerce i WP Mail SMTP; ich kod poza URE bez aktualizacji. Produkcja bez zmian.
+- Checksumy WordPressa i URE poprawne; ostrzeżenie o dodatkowym wp-config-docker.php pochodzi z lokalnego środowiska. Test przeglądarkowy: główna, panel, formularz URE i edytor talentów działają. Pierwsza próba używała samego logged_in cookie; po dodaniu wymaganego auth cookie test panelu przeszedł. Narzędzia: local-scripts/one-off/wp-maintenance-20261111/.
+
+- 2026-11-11: User Role Editor wyłączony na rzecz własnego WTF Edytor Ról; opis w ../wtyczki/wtf_role_editor.md.

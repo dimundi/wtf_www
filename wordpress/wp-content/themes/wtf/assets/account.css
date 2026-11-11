@@ -6,6 +6,11 @@
 .wtf-download-album-heading p{font-size:13px;color:var(--muted);margin:0}
 .woocommerce .wtf-download-album .wtf-download-all{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;padding:13px 18px;min-height:46px;border-radius:4px;font-size:14px;line-height:1.4;white-space:normal;text-align:center}
 .wtf-download-all span{font-weight:400}
+.wtf-download-files>summary{padding:16px 24px;cursor:pointer;font-size:14px;font-weight:600}
+.wtf-download-files>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.wtf-download-files-hide,.wtf-download-files[open]>summary .wtf-download-files-show{display:none}
+.wtf-download-files[open]>summary .wtf-download-files-hide{display:inline}
+.wtf-download-files[open]>summary{border-bottom:1px solid var(--line)}
 .wtf-download-tracks{list-style:none;margin:0!important;padding:0!important}
 .wtf-download-tracks>li{display:flex;align-items:center;gap:18px;margin:0;padding:16px 24px;min-height:76px;box-sizing:border-box}
 .wtf-download-tracks>li+li{border-top:1px solid var(--line)}
@@ -62,7 +67,7 @@
 @media(max-width:900px){.wtf-login-layout{gap:32px;margin:32px auto 48px}}
 @media(max-width:650px){.wtf-login-layout{grid-template-columns:minmax(0,1fr);max-width:440px;gap:24px;margin:16px auto 40px}.wtf-login-art{display:none}.woocommerce .wtf-login-panel h2{font-size:32px;margin-bottom:24px}}
 :root[data-theme=light] .woocommerce-account{--account-surface:var(--surface)}
-.woocommerce-account .woocommerce:has(> .woocommerce-MyAccount-navigation){display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px 44px}
+.woocommerce-account .woocommerce:has(> .woocommerce-MyAccount-navigation){display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px 44px;width:100%;max-width:none;box-sizing:border-box}
 .woocommerce-account .woocommerce:has(> .woocommerce-MyAccount-navigation)::before,.woocommerce-account .woocommerce:has(> .woocommerce-MyAccount-navigation)::after{display:none}
 .wtf-account-intro{grid-column:1/-1;border-bottom:1px solid var(--line);padding:0 0 28px}
 .wtf-account-intro h1{font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-1px;margin:0 0 12px}
@@ -188,6 +193,12 @@
 .wtf-order-heading dd{font-size:15px;margin:0;font-weight:600}
 .wtf-order-heading .wtf-account-status{display:inline-block;border:0;padding:0;font-size:15px}
 .woocommerce-account .wtf-order-section-title{font-size:16px;line-height:1.4;letter-spacing:0;margin:0 0 12px;font-weight:700}
+.woocommerce-account .woocommerce-order-downloads,
+.woocommerce-account .woocommerce-order-downloads table.shop_table{width:100%;max-width:none;box-sizing:border-box}
+@media(min-width:701px){
+ .woocommerce-account .woocommerce-order-downloads table.shop_table th:first-child{width:45%}
+ .woocommerce-account .woocommerce-order-downloads table.shop_table td:last-child{white-space:nowrap}
+}
 .woocommerce-account .woocommerce-order-details table.order_details{background:transparent;border:0;border-top:2px solid var(--line)}
 .woocommerce-account .woocommerce-order-details table.order_details thead{background:var(--account-surface)}
 .woocommerce-account .woocommerce-order-details table.order_details tbody td{padding-block:18px;border-bottom:1px solid var(--line)}

@@ -1,5 +1,6 @@
 <?php
 if (!defined('ABSPATH')) exit;
+require_once __DIR__.'/shop-download-expiry.php';
 
 add_filter('woocommerce_locate_template', static function ($template, $name) {
     return $name === 'myaccount/downloads.php' ? __DIR__.'/views/account-downloads.php' : $template;

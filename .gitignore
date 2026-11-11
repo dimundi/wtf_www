@@ -89,3 +89,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+!/wordpress/wp-content/plugins/wtf_role_editor/

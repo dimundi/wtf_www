@@ -75,3 +75,7 @@
 - [wtf-core](wtyczki/wtf-core.md)
 
 Dokumentacja prototypów i archiwum pozostają w [wtf_web_page](../../wtf_web_page/wtfDoc/README.md).
+
+- [WTF Edytor Ról](wtyczki/wtf_role_editor.md)
+
+- [Edytor Klanarchii — produkcja](wtyczki/klanarchia-edytor-produkcja.md)

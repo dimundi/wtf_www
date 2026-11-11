@@ -43,11 +43,14 @@ $show_customer_details = $order->get_user_id() === get_current_user_id();
 
 if ( $show_downloads ) {
 	wc_get_template(
-		'order/order-downloads.php',
+		'wtf/account-order-downloads.php',
 		array(
 			'downloads'  => $downloads,
 			'show_title' => true,
-		)
+			'wtf_order'  => $order,
+		),
+		'',
+		__DIR__.'/'
 	);
 }
 ?>

@@ -142,6 +142,7 @@ add_filter('woocommerce_add_notice',function ($message) {
 
 add_filter('woocommerce_account_menu_items',function ($items) {
     if (isset($items['dashboard'])) $items['dashboard']='Podsumowanie';
+    if (isset($items['downloads'])) $items['downloads']='Do pobrania';
     return $items;
 });
 

@@ -5,6 +5,12 @@
 		},
 		{
 			"path": "../../../whatthefrogpl_backup"
+		},
+		{
+			"path": "../../../Klanarchia_karty_postaci"
+		},
+		{
+			"path": "../../../Klanarchia_edytor"
 		}
 	],
 	"settings": {}

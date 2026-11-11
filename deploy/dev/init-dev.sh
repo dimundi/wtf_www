@@ -15,6 +15,7 @@ fi
 if ! wp plugin is-installed webp-uploads --allow-root; then
   wp plugin install webp-uploads --allow-root
 fi
+wp plugin activate wtf_role_editor --allow-root
 wp plugin activate polylang webp-uploads wtf-core --allow-root
 wp plugin activate wtf_faq --allow-root
 wp plugin activate wtf_quiz --allow-root
