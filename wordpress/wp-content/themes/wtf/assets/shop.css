@@ -138,7 +138,7 @@
   .shop-page .shop-filters{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
   .shop-page .shop-filters h2,.shop-page .shop-filter-buttons{grid-column:1/-1}
   .shop-page .shop-filters h2{font-size:15px;margin-bottom:0}
-  .shop-page .shop-filter-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:0}
+  .shop-page .shop-filter-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:4px;margin-bottom:0}
   .shop-page .shop-world{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 2px;border:1px solid var(--line);font-size:11px;box-sizing:border-box}
   .shop-page .shop-world.active{border-color:var(--accent)}
   .shop-page .shop-world input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
@@ -243,3 +243,32 @@
 .shop-card .shop-card-image span.wtf-sale-badge::before { content:''; position:absolute; left:-26px; top:50%; transform:translateY(calc(-50% - 4.5px)) rotate(-24deg); width:40px; height:41px; background:#90C11D; mask:url('wtf-frog-foot.svg') center/contain no-repeat; }
 @media(max-width:700px) { .shop-card.shop-card--accessory .shop-card-image span.wtf-sale-badge { font-size:12px; padding-right:7px; } }
 :root:not([data-theme=light]) .shop-page{--surface:#273247}:root:not([data-theme=light]) .shop-page .shop-world.active{background:#273247}
+
+/* Dedykowana oferta BlackFrog. */
+.shop-blackfrog{--accent:#90c11d;min-width:0}.bf-hero{overflow:hidden;border-radius:12px;background:linear-gradient(120deg,#000,#273b20);color:#fff}.bf-hero a{display:block}.bf-hero .bf-hero-image{display:block;width:100%;height:auto}.bf-featured,.bf-group,.bf-empty{padding:28px 0;scroll-margin-top:24px}.bf-featured h2,.bf-group h2,.bf-empty h2{margin:0 0 24px;font:700 clamp(24px,3vw,34px)/1.2 Arial,sans-serif}.bf-group{border-top:1px solid var(--line)}.bf-featured .shop-products{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-blackfrog .shop-card{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.shop-blackfrog .shop-card-image{height:220px;background:transparent}.shop-blackfrog .shop-card-copy{padding:12px 0 0}.shop-blackfrog .shop-price{font-size:22px}.shop-blackfrog .shop-add{background:#90c11d;color:#1c263c}.bf-empty{padding:40px 24px;background:var(--surface);border-radius:12px;margin-top:24px}.bf-empty p{margin:0;color:var(--muted)}.shop-world:has(input[value=blackfrog]){font-weight:700;color:var(--text)}.shop-world:has(input[value=blackfrog]) .shop-world-label{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;background:#000;color:#fff;border-radius:8px;line-height:1.15}.shop-world:has(input[value=blackfrog]) .shop-world-label:before{content:'';width:20px;height:22px;flex:0 0 20px;display:block;background:#fff;transform:rotate(-27deg);mask:url('wtf-frog-foot.svg') center/contain no-repeat}
+@media(max-width:700px){.bf-hero .bf-hero-image{width:100%;max-width:100%;margin:0;aspect-ratio:600/320;object-fit:contain}.shop-blackfrog .shop-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.shop-blackfrog .shop-card{padding:12px}.shop-blackfrog .shop-card-image{height:160px}.shop-blackfrog .shop-card-bottom{flex-wrap:wrap;gap:12px}.shop-blackfrog .shop-add{width:100%;text-align:center}.shop-blackfrog .shop-card h3{font-size:18px}}
+@media(max-width:700px){.shop-page .shop-world{min-width:0}.shop-page .shop-world:has(input[value=blackfrog]){padding:2px}.shop-page .shop-world:has(input[value=blackfrog]) .shop-world-label{box-sizing:border-box;min-width:0;width:100%;max-width:100%;justify-content:center;gap:4px;padding:7px 5px;white-space:nowrap}.shop-page .shop-world:has(input[value=blackfrog]) .shop-world-label:before{width:16px;height:18px;flex-basis:16px}}
+
+/* Jeden produkt w wierszu na telefonach; dwie kolumny na tabletach. */
+@media(min-width:601px) and (max-width:1024px){
+ .shop-page:not(.has-game) .shop-products,.shop-page.has-game .shop-game .shop-products,.shop-page.has-game .shop-accessories,.shop-page .shop-blackfrog .shop-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .shop-page:not(.has-game) .shop-products,.shop-page.has-game .shop-game .shop-products,.shop-page.has-game .shop-accessories,.shop-page .shop-blackfrog .shop-products{grid-template-columns:minmax(0,1fr);gap:24px}
+ .shop-page:not(.has-game) .shop-card h3,.shop-page.has-game .shop-game :is(.shop-card--card,.shop-card--accessory) h3,.shop-page .shop-blackfrog .shop-card h3{font-size:21px;line-height:1.3}
+ .shop-page .shop-blackfrog .shop-card-image{height:clamp(200px,65vw,320px)}
+ .shop-page .shop-blackfrog .shop-card{padding:18px}
+ .shop-page .shop-blackfrog .shop-card-copy{padding-top:16px}
+}
+/* Mobilna lista: ilustracja po lewej, informacje i zakup po prawej. */
+@media(max-width:600px){
+ :is(.shop-page:not(.has-game),.shop-page.has-game .shop-game,.shop-page .shop-blackfrog) .shop-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:14px;padding:12px}
+ :is(.shop-page:not(.has-game),.shop-page.has-game .shop-game,.shop-page .shop-blackfrog) .shop-card .shop-card-image{width:100%;max-width:none;height:auto;min-height:0;aspect-ratio:1;align-self:center;justify-self:stretch;padding:0}
+ :is(.shop-page:not(.has-game),.shop-page.has-game .shop-game,.shop-page .shop-blackfrog) .shop-card .shop-card-copy{min-width:0;padding:0;justify-content:center}
+ :is(.shop-page:not(.has-game),.shop-page.has-game .shop-game,.shop-page .shop-blackfrog) .shop-card h3{font-family:Arial,sans-serif;font-size:18px;line-height:1.25;margin:8px 0 12px;overflow-wrap:anywhere}
+ :is(.shop-page:not(.has-game),.shop-page.has-game .shop-game,.shop-page .shop-blackfrog) .shop-card .shop-card-bottom{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:0}
+ :is(.shop-page:not(.has-game),.shop-page.has-game .shop-game,.shop-page .shop-blackfrog) .shop-card .shop-price{font-size:20px;white-space:normal}
+ :is(.shop-page:not(.has-game),.shop-page.has-game .shop-game,.shop-page .shop-blackfrog) .shop-card .shop-add{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;text-align:center}
+ .shop-page .shop-card .shop-base-intro{font-size:13px;line-height:1.5;margin-bottom:12px}
+ .shop-page .shop-card .shop-bundle-visual{min-width:0;gap:8px}
+}

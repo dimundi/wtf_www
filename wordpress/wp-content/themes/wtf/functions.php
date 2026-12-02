@@ -108,10 +108,25 @@ add_action('wp_enqueue_scripts',function(){
     wp_enqueue_script('wtf-echo',get_theme_file_uri('assets/echo.js'),['wtf-site'],filemtime(get_theme_file_path('assets/echo.js')),true);
 });
 
-add_filter('body_class',function($classes){if(is_page()&&get_post_meta(get_queried_object_id(),'_wtf_kurz_kind',true))$classes[]='kurzolaki-theme';return $classes;});
+add_filter('body_class',function($classes){if(is_page()&&get_post_meta(get_queried_object_id(),'_wtf_kurz_kind',true))$classes[]='kurzolaki-theme';if(is_page()&&($profile=get_post_meta(get_queried_object_id(),'_wtf_kurz_profile',true)))$classes[]='kurz-profile-'.sanitize_html_class($profile);return $classes;});
 add_action('wp_enqueue_scripts',function(){
     if(!is_page()||!get_post_meta(get_queried_object_id(),'_wtf_kurz_kind',true))return;
     wp_enqueue_style('wtf-kurzolaki',get_theme_file_uri('assets/kurzolaki.css'),['wtf-blocks','wtf-mobile-navigation'],filemtime(get_theme_file_path('assets/kurzolaki.css')));
+    if (get_post_meta(get_queried_object_id(), '_wtf_kurz_profile', true)) {
+        wp_enqueue_style('wtf-kurzolaki-profiles', get_theme_file_uri('assets/kurzolaki-profiles.css'), ['wtf-kurzolaki'], filemtime(get_theme_file_path('assets/kurzolaki-profiles.css')));
+        if (get_post_meta(get_queried_object_id(), '_wtf_kurz_collage', true) === 'yes') {
+            wp_enqueue_style('wtf-kurzolaki-choice-collage', get_theme_file_uri('assets/kurzolaki-choice-collage.css'), ['wtf-kurzolaki-profiles'], filemtime(get_theme_file_path('assets/kurzolaki-choice-collage.css')));
+        }
+        if (in_array(get_post_meta(get_queried_object_id(), '_wtf_kurz_profile', true), ['sweet', 'dark'], true)) {
+            wp_enqueue_style('wtf-kurzolaki-product-showcase', get_theme_file_uri('assets/kurzolaki-product-showcase.css'), ['wtf-kurzolaki-profiles'], filemtime(get_theme_file_path('assets/kurzolaki-product-showcase.css')));
+        }
+        if (get_post_meta(get_queried_object_id(), '_wtf_kurz_profile', true) === 'dark') {
+            wp_enqueue_style('wtf-kurzolaki-duel', get_theme_file_uri('assets/kurzolaki-duel.css'), ['wtf-kurzolaki-profiles'], filemtime(get_theme_file_path('assets/kurzolaki-duel.css')));
+        }
+        if (get_post_meta(get_queried_object_id(), '_wtf_kurz_profile', true) === 'sweet') {
+            wp_enqueue_style('wtf-kurzolaki-family', get_theme_file_uri('assets/kurzolaki-family.css'), ['wtf-kurzolaki-profiles'], filemtime(get_theme_file_path('assets/kurzolaki-family.css')));
+        }
+    }
     if(get_post_meta(get_queried_object_id(),'_wtf_kurz_kind',true)==='sweet-revenge') {
         wp_enqueue_style('wtf-sweet-revenge',get_theme_file_uri('assets/sweet-revenge.css'),['wtf-kurzolaki'],filemtime(get_theme_file_path('assets/sweet-revenge.css')));
     }

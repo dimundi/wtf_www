@@ -1,9 +1,9 @@
-FROM wordpress:cli-php8.4 AS cli
-FROM wordpress:php8.4-fpm
+FROM wordpress:cli-php8.5 AS cli
+FROM wordpress:php8.5-fpm
 COPY --from=cli /usr/local/bin/wp /usr/local/bin/wp
 
 # OVH obsługuje WWW przez Apache + FPM, nie mod_php.
-RUN php -r 'exit(version_compare(PHP_VERSION, "8.4.27", ">=") ? 0 : 1);' \
+RUN php -r 'exit(version_compare(PHP_VERSION, "8.5.13", ">=") ? 0 : 1);' \
     && apt-get update \
     && apt-get install -y --no-install-recommends apache2 \
     && rm -rf /var/lib/apt/lists/* \

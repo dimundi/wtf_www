@@ -1,0 +1,9 @@
+# Mata Tsukuyumi — PROD 23.11.2026
+
+Na polecenie użytkownika opublikowano nowy produkt **4186**, przeniesiony z lokalnego **4412**, źródłowo stary sklep **8470**. Adres `/produkt/tsukuyumi/mata-tsukuyumi/`, nazwa i slug zachowane. Cena **149 zł**, stan **3 sztuki / dostępny** zgodny z aktualnym DEV w chwili eksportu; pierwotny stan 0 ze starej kopii nie został użyty. Poprawiony językowo pełny i krótki opis. Gra Tsukuyumi, rodzaj Akcesorium, kategorie źródłowe, język PL, klasa wysyłkowa „Tylko kurier”. Bez ceny promocyjnej i przypisania do BlackFrog.
+
+Obraz wiodący: stary **8621**, lokalny **4410**, PROD **4184**. Ilustracja opisu: stary **8620**, lokalny **4411**, PROD **4185**. Oryginalne JPG w `uploads/media/tsukuyumi/mata/`; metadane i wersje responsywne generowane standardowo przez WordPressa/Modern Image Formats. Linki opisów i klasy wp-image przepisane na PROD. Bez galerii, zgodnie ze źródłem. Mapowania zapisano selektywnie w `wtf_shop_import_map`.
+
+Nie nadpisywano innych produktów, ustawień promocji ani bazy. Preflight potwierdził brak istniejącego slugu/mapowania i obecność klasy wysyłkowej. Paczka obejmuje jeden produkt i dwa JPG, bez minigry i danych klientów/zamówień. Eksport, paczka i wynik: `backups/shop-mat-8470/20261123/release/`. Prywatny katalog serwera `.wtf-staging/mat-8470-20261123/`, stan mapowań przed importem `before.json`, wynik `published.json`. Skrypty jednorazowe `export-local-mat.php`, `publish-mat.php`, `deploy-mat.cjs` w `local-scripts/one-off/banner/`.
+
+Odbiór PROD 390/1440 px: strona produktu HTTP 200, cena 149 zł, produkt widoczny w ofercie Tsukuyumi, brak lokalnych URL i poziomego przepełnienia. Oba oryginalne zdjęcia HTTP 200. Metadane produktu potwierdzają brak przypisania do akcji. Nie składano zamówień ani nie testowano zakupu na PROD.

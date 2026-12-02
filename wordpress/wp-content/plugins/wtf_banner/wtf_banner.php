@@ -17,7 +17,7 @@ add_action('init', function () {
 });
 
 function wtfb_places() {
-    $places=['glowna'=>'Strona główna','sklep'=>'Sklep','produkt'=>'Przy cenie wybranych produktów'];
+    $places=['glowna'=>'Strona główna','sklep-desktop'=>'Sklep — desktop','sklep-mobile'=>'Sklep — telefon','produkt'=>'Przy cenie wybranych produktów'];
     if (taxonomy_exists('wtf_product_game')) {
         $terms=get_terms(['taxonomy'=>'wtf_product_game','hide_empty'=>false]);
         if (!is_wp_error($terms)) foreach ($terms as $term) $places['gra:'.$term->slug]='Strona gry: '.$term->name;
@@ -49,12 +49,13 @@ add_action('add_meta_boxes',function () {
             else echo '<input class="widefat" type="'.($key==='url'?'url':'text').'" name="wtfb['.esc_attr($key).']" value="'.esc_attr($get($key)).'">';
             echo '</label></p>';
         }
-        foreach (['horizontal'=>['Pozioma','Zalecane 1600 × 500 px (16:5). Obraz wyświetlamy w całości, bez kadrowania. Przy tekście grafika zajmuje lewą część paska.'], 'vertical'=>['Pionowa','Zalecane 600 × 800 px (3:4). Obraz wyświetlamy w całości, bez kadrowania. W kolumnie sklepu tekst musi być czytelny przy szerokości 180 px.']] as $key=>$info) {
+        foreach (['horizontal'=>['Pozioma','Zalecane 1600 × 500 px (16:5). Obraz wyświetlamy w całości, bez kadrowania. Przy tekście grafika zajmuje lewą część paska.'], 'vertical'=>['Pionowa','Zalecane 600 × 800 px (3:4). Obraz wyświetlamy w całości, bez kadrowania. W kolumnie sklepu tekst musi być czytelny przy szerokości 180 px.'], 'mobile'=>['Mobilna do banera poziomego (opcjonalna)','Zalecane 600 × 400 px (3:2), bez wymuszonego kadrowania. Zastępuje grafikę poziomą na ekranach do 900 px; nie zmienia banera w bocznej kolumnie sklepu. Napisy projektuj do odczytu przy szerokości 300 px.']] as $key=>$info) {
             $image=absint($get($key));
             echo '<div class="wtfb-image-field"><h3>Grafika: '.esc_html($info[0]).'</h3><p>'.esc_html($info[1]).'</p><input type="hidden" name="wtfb['.esc_attr($key).']" value="'.$image.'"><div class="wtfb-image-preview">'.($image?wp_get_attachment_image($image,'medium',['style'=>'max-width:240px;height:auto']):'').'</div><button type="button" class="button wtfb-select">Wybierz grafikę</button> <button type="button" class="button wtfb-remove">Usuń grafikę</button></div>';
         }
-        echo '<h3>Miejsca wyświetlania</h3><p>Baner pojawi się tylko tam, gdzie osadzono odpowiedni shortcode. Dla wybranej formy musi mieć grafikę lub treść.</p>';
+        echo '<h3>Miejsca wyświetlania</h3><p>Na stronach gier baner pojawia się pod sekcją otwierającą. W sklepie wybierz desktop, telefon (do 650 px) lub zaznacz oba. Dla wybranej formy baner musi mieć grafikę lub treść.</p>';
         $selected=(array)$get('places');
+        if(in_array('sklep',$selected,true))$selected=array_merge($selected,['sklep-desktop','sklep-mobile']);
         foreach(wtfb_places() as $key=>$label) echo '<p><label><input type="checkbox" name="wtfb[places][]" value="'.esc_attr($key).'" '.checked(in_array($key,$selected,true),true,false).'> '.esc_html($label).'</label></p>';
         if(function_exists('wc_get_products')){
             echo '<p><label for="wtfb-products"><strong>Produkty przy których wyświetlać baner</strong></label></p><select id="wtfb-products" class="wc-product-search" multiple="multiple" style="width:100%" name="wtfb[products][]" data-placeholder="Wyszukaj produkt…" data-action="woocommerce_json_search_products" data-minimum_input_length="2">';
@@ -82,12 +83,12 @@ add_action('admin_enqueue_scripts',function () {
 add_action('save_post_wtfb_banner',function ($id) {
     if (wp_is_post_revision($id) || (defined('DOING_AUTOSAVE')&&DOING_AUTOSAVE) || !current_user_can('manage_options') || !isset($_POST['wtfb_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wtfb_nonce'])),'wtfb_save')) return;
     $raw=isset($_POST['wtfb'])&&is_array($_POST['wtfb'])?wp_unslash($_POST['wtfb']):[];
-    foreach(['heading','highlight','text','url','button','alt','coupon','products','start','end','horizontal','vertical','enabled','places','language'] as $key) {
+    foreach(['heading','highlight','text','url','button','alt','coupon','products','start','end','horizontal','vertical','mobile','enabled','places','language'] as $key) {
         $value=$raw[$key]??'';
         if ($key==='language') $value=in_array($value,['pl','en','all'],true)?$value:'pl';
         elseif ($key==='places') $value=array_values(array_intersect(array_keys(wtfb_places()),is_array($value)?array_filter($value,'is_string'):[]));
         elseif ($key==='products') $value=is_array($value)?array_values(array_filter(array_map('absint',array_filter($value,'is_scalar')))):[];
-        elseif (in_array($key,['horizontal','vertical'],true)) {$value=is_scalar($value)?absint($value):0;if($value&&!wp_attachment_is_image($value))$value=0;}
+        elseif (in_array($key,['horizontal','vertical','mobile'],true)) {$value=is_scalar($value)?absint($value):0;if($value&&!wp_attachment_is_image($value))$value=0;}
         elseif ($key==='enabled') $value=$value==='1'?'1':'0';
         elseif (!is_string($value)) $value='';
         elseif ($key==='url') $value=esc_url_raw($value,['http','https']);
@@ -108,14 +109,22 @@ function wtfb_render($attributes) {
     if (!in_array($a['forma'],['pozioma','pionowa'],true)) return '';
     $place=sanitize_key($a['miejsce']);
     if ($place==='gra') {if(!$a['gra'])return ''; $place.=':'.sanitize_title($a['gra']);}
-    if (!array_key_exists($place,wtfb_places())) return '';
+    if ($place!=='sklep'&&!array_key_exists($place,wtfb_places())) return '';
     $banners=get_posts(['post_type'=>'wtfb_banner','post_status'=>'publish','numberposts'=>-1,'orderby'=>['menu_order'=>'ASC','ID'=>'ASC'],'meta_query'=>[['key'=>'_wtfb_enabled','value'=>'1']]]);
     $html='';$now=time();
     foreach($banners as $banner) {
+        if(!apply_filters('wtfb_banner_visible',true,$banner->ID))continue;
         $get=fn($key)=>get_post_meta($banner->ID,'_wtfb_'.$key,true);
         $language=$get('language')?:'pl';$current=function_exists('pll_current_language')?(pll_current_language('slug')?:'pl'):'pl';
         if($language!=='all'&&$language!==$current)continue;
-        if (!in_array($place,(array)$get('places'),true)) continue;
+        $places=(array)$get('places');$device_class='';
+        if($place==='sklep'){
+            if(!array_intersect(['sklep','sklep-desktop','sklep-mobile'],$places))continue;
+            if(!in_array('sklep',$places,true)){
+                if(!in_array('sklep-mobile',$places,true))$device_class=' wtfb-banner--desktop-only';
+                elseif(!in_array('sklep-desktop',$places,true))$device_class=' wtfb-banner--mobile-only';
+            }
+        }elseif(!in_array($place,$places,true))continue;
         if($place==='produkt'&&(!absint($a['produkt'])||!in_array(absint($a['produkt']),(array)$get('products'),true)))continue;
         $coupon_code=$get('coupon');if($coupon_code){
             if(!function_exists('wc_get_coupon_id_by_code'))continue;
@@ -128,8 +137,13 @@ function wtfb_render($attributes) {
         $image=absint($get($a['forma']==='pozioma'?'horizontal':'vertical'));
         $heading=$get('heading');$highlight=$get('highlight');$text=$get('text');$url=$get('url');$button=$get('button');
         $art=$image?wp_get_attachment_image($image,'large',false,['class'=>'wtfb-banner__image','loading'=>'lazy','sizes'=>$a['forma']==='pionowa'?'(max-width: 650px) 100vw, 180px':'(max-width: 650px) 100vw, 600px','alt'=>$get('alt')?:get_post_meta($image,'_wp_attachment_image_alt',true)]):'';
+        $mobile=$a['forma']==='pozioma'?absint($get('mobile')):0;
+        if($art&&$mobile){
+            $src=wp_get_attachment_image_src($mobile,'large');
+            if($src)$art='<picture class="wtfb-banner__picture"><source media="(max-width:900px)" srcset="'.esc_attr(wp_get_attachment_image_srcset($mobile,'large')?:$src[0]).'" sizes="100vw" width="'.(int)$src[1].'" height="'.(int)$src[2].'">'.$art.'</picture>';
+        }
         if (!$art&&!$heading&&!$highlight&&!$text) continue;
-        $html.='<section class="wtfb-banner wtfb-banner--'.esc_attr($a['forma']).($heading||$highlight||$text||($button&&$url)?' has-copy':'').'" data-banner-id="'.(int)$banner->ID.'">';
+        $html.='<section class="wtfb-banner wtfb-banner--'.esc_attr($a['forma']).$device_class.($heading||$highlight||$text||($button&&$url)?' has-copy':'').'" data-banner-id="'.(int)$banner->ID.'">';
         if($art) {$label=$get('alt')?:($heading?:$banner->post_title);$html.=$url?'<a class="wtfb-banner__art" href="'.esc_url($url).'" aria-label="'.esc_attr($label).'">'.$art.'</a>':'<div class="wtfb-banner__art">'.$art.'</div>';}
         if($heading||$highlight||$text||($button&&$url)) {
             $html.='<div class="wtfb-banner__copy">';if($heading)$html.='<h2>'.esc_html($heading).'</h2>';
@@ -145,6 +159,31 @@ function wtfb_render($attributes) {
     return $html?'<div class="wtfb-banners wtfb-banners--'.esc_attr($a['forma']).'">'.$html.'</div>':'';
 }
 add_shortcode('wtf_banner','wtfb_render');
+
+// Root game pages contain the emission slot automatically; no content migration.
+add_filter('the_content',function($content){
+    if(is_admin()||!is_page()||!is_main_query()||get_the_ID()!==get_queried_object_id())return $content;
+    $page=get_queried_object();$slug=$page->post_name??'';
+    if(!isset(wtfb_places()['gra:'.$slug]))return $content;
+    // Keep manually embedded game slots from displaying twice.
+    if(preg_match_all('/'.get_shortcode_regex(['wtf_banner']).'/s',$page->post_content,$matches,PREG_SET_ORDER))foreach($matches as $match){
+        $attrs=shortcode_parse_atts($match[3]);
+        if(is_array($attrs)&&($attrs['miejsce']??'')==='gra'&&sanitize_title($attrs['gra']??'')===$slug)return $content;
+    }
+    $banners=wtfb_render(['miejsce'=>'gra','gra'=>$slug,'forma'=>'pozioma']);
+    if(!$banners)return $content;
+    $slot='<div class="wrap wtfb-game-slot">'.$banners.'</div>';
+    // Keep the site header on its original hero; place the banner after that hero.
+    if(preg_match('/<(section|header|div|main)\b[^>]*class=["\'][^"\']*\b(?:[\w-]*hero[\w-]*|kurz-choice)\b[^"\']*["\'][^>]*>/i',$content,$hero,PREG_OFFSET_CAPTURE)){
+        $tag=$hero[1][0];$start=$hero[0][1];$depth=0;
+        preg_match_all('/<\/?'.preg_quote($tag,'/').'\b[^>]*>/i',substr($content,$start),$tags,PREG_OFFSET_CAPTURE);
+        foreach($tags[0] as [$token,$offset]){
+            $depth+=str_starts_with($token,'</')?-1:1;
+            if($depth===0){$end=$start+$offset+strlen($token);return substr($content,0,$end).$slot.substr($content,$end);}
+        }
+    }
+    return $slot.$content;
+},12);
 
 add_filter('manage_wtfb_banner_posts_columns',function($columns){$columns['wtfb_emission']='Emisja';$columns['wtfb_places']='Miejsca';$columns['wtfb_order']='Kolejność';return $columns;});
 add_action('manage_wtfb_banner_posts_custom_column',function($column,$id){

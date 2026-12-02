@@ -10,6 +10,7 @@ Lokalnie i na whathefrog.pl: /produkt/<gra>/<produkt>/. Wdrożono i sprawdzono 2
 | Elekt, 4 karty specjalne - edycja 2023 | `/produkt/elekt/karty-specjalne-2023/` |
 | Mata - Rubież | `/produkt/elekt/mata-rubiez/` |
 | Mata - Upiory | `/produkt/elekt/mata-upiory/` |
+| Mata Tsukuyumi (dodana 23.11.2026) | `/produkt/tsukuyumi/mata-tsukuyumi/` |
 | Elekt - memo cube | `/produkt/elekt/memo-cube/` |
 | Plakat - Demonolog | `/produkt/elekt/plakat-demonolog/` |
 | Plakat - Złodziej Ciał | `/produkt/elekt/plakat-zlodziej-cial/` |

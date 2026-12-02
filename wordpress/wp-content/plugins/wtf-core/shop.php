@@ -1,5 +1,6 @@
 <?php
 if (!defined('ABSPATH')) exit;
+require_once __DIR__.'/shop-blackfrog.php';
 
 function wtf_shop_local_url($url) {
     if(!is_string($url)) return $url;
@@ -104,7 +105,7 @@ function wtf_shop_render($a=[]) {
     if(is_product_tag()) $args['tag']=[get_queried_object()->slug];
     $products=wc_get_products($args);
     $games=wtf_shop_games();
-    $products=array_values(array_filter($products,fn($p)=>(!$selected||wtf_shop_product_term($p,'wtf_product_game')===$selected)&&(!$search||mb_stripos($p->get_name().' '.wp_strip_all_tags($p->get_short_description()),$search)!==false)));
+    $products=array_values(array_filter($products,fn($p)=>(!$selected||($selected==='blackfrog'?(function_exists('wtfp_product_active')&&wtfp_product_active($p,(int)get_option('wtfp_blackfrog_action'))):wtf_shop_product_term($p,'wtf_product_game')===$selected))&&(!$search||mb_stripos($p->get_name().' '.wp_strip_all_tags($p->get_short_description()),$search)!==false)));
     if($order!=='menu_order') usort($products,function($a,$b)use($order){
         if($order==='title') return strnatcasecmp($a->get_name(),$b->get_name());
         $result=(float)$a->get_price()<=>(float)$b->get_price(); return $order==='price-desc'?-$result:$result;
@@ -125,7 +126,7 @@ function wtf_shop_render($a=[]) {
         <div class="shop-sidebar">
         <form id="shop-filters" class="shop-filters" action="<?php echo esc_url(wc_get_page_permalink('shop')); ?>" method="get" data-shop-filters>
           <h2>Wybierz grę</h2><div class="shop-filter-buttons">
-          <?php foreach([''=>'Wszystkie']+$games as $slug=>$label): ?><label class="shop-world <?php echo $selected===$slug?'active':''; ?>"><input type="radio" name="game" value="<?php echo esc_attr($slug); ?>" <?php checked($selected,$slug); ?>><?php echo esc_html($label); ?></label><?php endforeach; ?>
+          <?php foreach(((function_exists('wtfp_active')&&wtfp_active((int)get_option('wtfp_blackfrog_action')))?['blackfrog'=>'BlackFrog']:[])+[''=>'Wszystkie']+$games as $slug=>$label): ?><label class="shop-world <?php echo $selected===$slug?'active':''; ?>"><input type="radio" name="game" value="<?php echo esc_attr($slug); ?>" <?php checked($selected,$slug); ?>><span class="shop-world-label"><?php echo esc_html($label); ?></span></label><?php endforeach; ?>
           </div><label for="shop-search">Szukaj produktu</label><div class="shop-search-field"><input id="shop-search" type="search" name="search" value="<?php echo esc_attr($search); ?>" placeholder="Nazwa produktu"><button type="submit" class="shop-search-submit" aria-label="Szukaj produktu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></div>
         </form>
         <?php $banner_html=shortcode_exists('wtf_banner')?do_shortcode('[wtf_banner miejsce="sklep" forma="pionowa"]'):''; if($banner_html): ?><aside class="shop-banner-slot" aria-label="Aktualności wydawnictwa"><?php echo $banner_html; ?></aside><?php endif; ?>
@@ -138,12 +139,13 @@ function wtf_shop_render($a=[]) {
         </div>
         <?php
         $grouped=in_array($selected,['elekt','kurzolaki','tsukuyumi'],true);
+        if($selected==='blackfrog') wtf_shop_blackfrog($products,$search);
         if($grouped && $products) wtf_shop_game($products,$a,$selected);
-        $others=$grouped?[]:$products;
+        $others=$grouped||$selected==='blackfrog'?[]:$products;
         if($others): ?>
           <div class="shop-products"><?php foreach($others as $product)wtf_shop_card($product); ?></div>
         <?php endif; ?>
-        <?php if(!$products): ?><p>Nie znaleziono produktów. Zmień filtry lub wyszukiwanie.</p><?php endif; ?></section>
+        <?php if(!$products&&$selected!=='blackfrog'): ?><p>Nie znaleziono produktów. Zmień filtry lub wyszukiwanie.</p><?php endif; ?></section>
       </div>
     </div>
     <?php return ob_get_clean();

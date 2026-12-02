@@ -51,7 +51,7 @@ Informacyjny ekran WTF Core wymaga `manage_options`. Lista PL/EN wymaga `edit_pa
 - `editor.js`: formularze edycji bloków w Gutenbergu.
 - `admin.php`: menu wtyczki i osobna grupowana lista stron.
 - `setup-home.php`, `setup-languages.php`, `english.json`: pierwsza inicjalizacja lokalna i początkowe treści EN z prototypu.
-- `repair-initial-content.php`: jednorazowa korekta nowych linii po pierwszym imporcie dev; nie jest częścią standardowego startu.
+- Jednorazowe narzędzia poza wtyczką i Git: `local-scripts/one-off/wtf-core/repair-initial-content.php` (korekta nowych linii pierwszego importu DEV) i `local-scripts/one-off/wtf-core/complete-shop-media.php` (uzupełnienie mediów importu sklepu). Pliki zachowane lokalnie; nie są częścią standardowego startu. Importer sklepu kopiuje drugi skrypt do `/tmp` kontenera.
 
 ## Weryfikacja listy
 
@@ -76,7 +76,7 @@ Zmiana ustawienia wymaga `manage_options` i standardowego nonce Settings API. Li
 - `editor.js`: formularze edycji bloków w Gutenbergu.
 - `admin.php`: menu wtyczki, ustawienie i grupowana lista stron.
 - `setup-home.php`, `setup-languages.php`, `english.json`: pierwsza inicjalizacja lokalna i początkowe treści EN z prototypu.
-- `repair-initial-content.php`: jednorazowa korekta nowych linii po pierwszym imporcie dev; nie jest częścią standardowego startu.
+- Jednorazowe narzędzia poza wtyczką i Git: `local-scripts/one-off/wtf-core/repair-initial-content.php` (korekta nowych linii pierwszego importu DEV) i `local-scripts/one-off/wtf-core/complete-shop-media.php` (uzupełnienie mediów importu sklepu). Pliki zachowane lokalnie; nie są częścią standardowego startu. Importer sklepu kopiuje drugi skrypt do `/tmp` kontenera.
 
 ## Weryfikacja listy
 

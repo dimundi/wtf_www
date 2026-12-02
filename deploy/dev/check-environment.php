@@ -3,8 +3,8 @@
 if (!defined('WP_CLI') || !WP_CLI) exit(1);
 
 $checks = [];
-$checks['PHP 8.4 z łatami'] = PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 4
-    && version_compare(PHP_VERSION, '8.4.27', '>=');
+$checks['PHP 8.5 z łatami'] = PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5
+    && version_compare(PHP_VERSION, '8.5.13', '>=');
 foreach (['mysqli', 'mbstring', 'intl', 'gd', 'imagick', 'zip', 'exif', 'bcmath', 'curl', 'sodium'] as $extension) {
     $checks['PHP: ' . $extension] = extension_loaded($extension);
 }

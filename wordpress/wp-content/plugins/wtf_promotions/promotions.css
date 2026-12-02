@@ -1,0 +1,4 @@
+.wtfp-price-label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}.wtfp-label{position:relative;display:inline-flex;align-items:center;background:#000;color:#fff;border-radius:0 8px 8px 5px;padding:5px 9px 5px 8px;margin-left:21px;font:900 11px/1.05 Arial,sans-serif;letter-spacing:.4px;text-align:left;vertical-align:middle}.wtfp-label:before{content:'';position:absolute;left:-23px;top:50%;width:29px;height:30px;transform:translateY(-50%) rotate(-27deg);background:#90c11d;mask:var(--wtfp-foot) center/contain no-repeat}.wtfp-label span{position:relative}
+.shop-card .shop-card-image span.wtf-sale-badge.wtfp-sale-blackfrog,.woocommerce span.onsale.wtfp-sale-blackfrog{background:#000;color:#fff}
+
+.shop-card .shop-card-image span.wtf-sale-badge.wtfp-sale-blackfrog::before,.woocommerce span.onsale.wtfp-sale-blackfrog::before{background:#000}

@@ -46,6 +46,8 @@ Po uruchomieniu obu środowisk i zainstalowaniu WooCommerce:
 
 Skrypt wybiera widoczną ofertę, kopiuje media i chronione pliki, importuje dane, zapisuje mapowania i sprawdza zgodność. Nie nadpisuje istniejących produktów. Nie służy do synchronizacji zamówień ani późniejszych stanów magazynowych. Przed pierwszym importem wykonano kopię lokalnej bazy w ignorowanym `backups/shop/before-shop.sql`.
 
+Jednorazowy etap uzupełnienia mediów znajduje się w `local-scripts/one-off/wtf-core/complete-shop-media.php`, poza Git. Importer sprawdza jego obecność przed rozpoczęciem pracy, kopiuje go do `/tmp/wtf-complete-shop-media.php` w kontenerze docelowym i uruchamia w dotychczasowej kolejności. Po odtworzeniu samego repozytorium trzeba przywrócić ten plik z lokalnej kopii narzędzi importu.
+
 Dane robocze i media w `media/shop-import/` pozostają poza Git. Same źródła i mapowania w Git nie zastępują kopii bazy oraz plików.
 
 Zewnętrzny WooCommerce działa w wolumenie `wtf-www-dev_woocommerce-dev`, aby ograniczyć koszt odczytu tysięcy plików z Windows. Własny motyw i wtyczki nadal są montowane z projektu. Start dev instaluje WooCommerce do pustego wolumenu; nie uruchamia importu. Aktywną kopię WooCommerce aktualizujemy przez WordPress/WP-CLI. [Opis środowiska WSL w Dockerze](https://docs.docker.com/desktop/features/wsl/).

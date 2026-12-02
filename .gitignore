@@ -91,3 +91,5 @@ Thumbs.db
 desktop.ini
 
 !/wordpress/wp-content/plugins/wtf_role_editor/
+!/wordpress/wp-content/plugins/wtf_codes/
+!/wordpress/wp-content/plugins/wtf_promotions/

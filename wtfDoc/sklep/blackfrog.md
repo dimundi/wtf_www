@@ -1,0 +1,19 @@
+# BlackFrog w sklepie
+
+23.11.2026: wdrożone na PROD bez produktów, cen i limitów. Akcja 4183, baner 4182, media 4180/4181. [Wyniki i kopie wdrożenia](../srodowiska/blackfrog-release-20261123.md). Wcześniejsze ustalenia o pozycji na końcu listy i braku wdrożenia zastąpił obecny stan: BlackFrog na początku listy, dostępny na PROD.
+
+Lokalny widok `/sklep/?game=blackfrog`, na końcu menu za Tsukuyumi. Łapka przy etykiecie, za radiobuttonem. Banery głównej i sklepu prowadzą do tego widoku. Wyróżnione produkty na górze, pozostałe pogrupowane według gry. Nadal obowiązują dostępność, widoczność katalogowa i wyszukiwanie.
+
+Od 23.11.2026 zarządza nim [WTF Promocje](../wtyczki/wtf_promotions.md). Pole „Akcja promocyjna” i „Wyróżnij w akcji” zastępują checkboxy BlackFrog. Brak wybranych produktów pokazuje komunikat o przygotowywanych ofertach. Aktywność steruje zakładką, widokiem, banerem i metkami przy cenach. Koniec akcji automatycznie kończy zarządzane obniżki.
+
+Lokalna akcja 4369, baner 4368. Start 22.11.2026 00:00, promocja do końca 6.12.2026 czasu polskiego. Obecnie aktywna, bez wybranych produktów i rabatów. SVG: `media/blackfrog/blackfrog-horizontal.svg` (1600 × 200) i `blackfrog-vertical.svg` (600 × 320). Gradient czarny/ciemnozielony, białe BLACK/FROG, zielona wygładzona łapka obrócona w lewo, hasło „Upoluj swoją grę.”, termin „do 6 grudnia”. Wersja boczna bez przycisku. Wymiary załączników zgodne z plikami, bez pustych pasów.
+
+Kod widoku: WTF Core `shop-blackfrog.php`, integracja `shop.php`, motyw `assets/shop.css`. Kontrola 390/1440 px: BlackFrog, brak poziomego przepełnienia, powrót do Elekta poprawne. Szczegóły automatyzacji, testów i zakres wdrożenia w dokumentacji WTF Promocje. Na PROD dopiero na polecenie użytkownika, selektywne dane z mapowaniem ID, bez zastępowania bazy i bez minigry. PROD bez zmian.
+Aktualne menu: BlackFrog na pierwszej pozycji, przed Wszystkie. Usunięto stałą zieloną belkę przy BlackFrog; oznaczenie aktywnego wyboru działa jak dla innych kategorii. Sprawdzono przełączanie BlackFrog → Elekt i kolejność przy 390/1440 px.
+
+Etykieta BlackFrog w menu: czarne tło z zaokrąglonymi rogami, biały napis i biała łapka obrócona o 27° w lewo; radiobutton pozostaje przed etykietą. Zmiana lokalna.
+
+24.11.2026 — lokalna poprawka menu sklepu po zgłoszeniu z mobilnego Firefoksa: usunięto sztywny układ czterech zbyt wąskich kolumn. Automatyczne kolumny z minimalną szerokością 96 px; etykieta BlackFrog ograniczona do szerokości kontrolki, z box-sizing:border-box, mniejszymi odstępami i ikoną 16 px w widoku mobilnym. Test geometrii 320/360/390/430/650/700/1440 px w Chromium: etykieta wewnątrz przycisku, brak poziomego przepełnienia. Próba zrzutu z zainstalowanego Firefoksa headless nie utworzyła pliku — brak potwierdzenia na rzeczywistym Firefox Android. Zrzut Chromium output/shop-menu-fixed-390.png. Zmiana w assets/shop.css, PROD bez zmian.
+24.11.2026 — wdrożono na PROD na polecenie użytkownika: mobilna lista poziomych kart (zdjęcie lewo, informacje/cena/przycisk prawo), dwie kolumny tabletowe oraz poprawka dopasowania etykiety BlackFrog w menu. Tylko `themes/wtf/assets/shop.css`. Suma poprzedniego PROD zgodna z ostatnim wdrożeniem; kontrola zakresu potwierdziła wyłącznie zmianę mobilnej reguły menu i dopisek responsywnych kart. Bez zmian bazy, cen, produktów i ustawień promocji.
+
+Kopie i manifest: `backups/shop-mobile/20261124/`; serwer `.wtf-staging/shop-mobile-20261124/shop-before.css`. Odbiór PROD: 320/390 px, pięć widoków (Wszystkie, BlackFrog, Elekt, Kurzołaki, Tsukuyumi) — zdjęcia po lewej, treść po prawej, brak przepełnienia. Dodatkowo 360/600/768/1440 px: etykieta BlackFrog mieści się w kontrolce; odpowiednio 1/1/2/4 kolumny listy Wszystkie. Testy przeglądarkowe Chromium, bez potwierdzenia na fizycznym Firefox Android. Zrzut `output/shop-horizontal-card-production.png`. Wcześniejsze adnotacje „PROD bez zmian” dotyczą etapu przed tym wdrożeniem.

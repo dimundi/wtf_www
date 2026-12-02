@@ -10,6 +10,12 @@
 
 ## srodowiska
 
+- [WTF Kody — wdrożenie na PROD 3.12.2026](srodowiska/wtf-kody-release-20261203.md)
+
+- [Mata Tsukuyumi — wdrożenie na PROD 23.11.2026](srodowiska/mata-tsukuyumi-release-20261123.md)
+
+- [BlackFrog — wdrożenie na PROD 23.11.2026](srodowiska/blackfrog-release-20261123.md)
+
 - [Wersja EN — praca etapami](przenoszenie/wersja-en.md)
 
 - [Metryczki produktów — wdrożenie 1.11.2026](srodowiska/metryczki-release-20261101.md)
@@ -33,6 +39,10 @@
 - [oficjalne-kolory](wyglad/oficjalne-kolory.md)
 
 ## sklep
+
+- [Mata Tsukuyumi — odnaleziony produkt w starym sklepie](sklep/mata-tsukuyumi.md)
+
+- [BlackFrog — stan lokalny, WTF Promocje i zakres wdrożenia](sklep/blackfrog.md)
 
 - [Projekty regulaminu, polityki prywatności i cookies](sklep/dokumenty/do-publikacji.md)
 
@@ -61,6 +71,10 @@
 - [przeniesienie-tsukuyumi](przenoszenie/przeniesienie-tsukuyumi.md)
 
 ## wtyczki
+
+- [WTF Kody — zakres, działanie i wdrożenie](wtyczki/wtf_codes.md)
+
+- [WTF Promocje — akcje, ceny i harmonogram](wtyczki/wtf_promotions.md)
 
 - [wtf_omnibus](wtyczki/wtf_omnibus.md)
 

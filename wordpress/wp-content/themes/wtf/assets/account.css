@@ -291,3 +291,25 @@
  .woocommerce-account .woocommerce-address-fields__field-wrapper #billing_company_field{grid-column:span 4}
  .woocommerce-account .woocommerce-address-fields__field-wrapper #billing_nip_field{grid-column:span 2}
 }
+
+/* Account details: compact native WooCommerce form, theme-aware fields. */
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-EditAccountForm{max-width:680px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+.woocommerce-account .woocommerce-EditAccountForm>.form-row{float:none;width:auto;margin:0;padding:0;min-width:0;grid-column:1/-1}
+.woocommerce-account .woocommerce-EditAccountForm>.form-row-first,.woocommerce-account .woocommerce-EditAccountForm>.form-row-last{grid-column:span 1}
+.woocommerce-account .woocommerce-EditAccountForm>.clear{display:none}
+.woocommerce-account .woocommerce-EditAccountForm>fieldset,.woocommerce-account .woocommerce-EditAccountForm>p:not(.form-row){grid-column:1/-1;min-width:0;margin:0}
+.woocommerce-account .woocommerce-EditAccountForm label{display:block;font-size:15px;line-height:1.5;margin:0 0 8px}
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-EditAccountForm input.input-text{width:100%;height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#1c263c;color:#fff;font-size:16px;box-shadow:none}
+.woocommerce-account .woocommerce-EditAccountForm input.input-text:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.woocommerce-account .woocommerce-EditAccountForm #account_display_name_description{display:block;font-size:14px;line-height:1.6;color:var(--muted);margin-top:8px}
+.woocommerce-account .woocommerce-EditAccountForm #account_display_name_description em{font-style:normal}
+.woocommerce-account .woocommerce-EditAccountForm>fieldset{border:1px solid var(--line);padding:20px;background:var(--account-surface)}
+.woocommerce-account .woocommerce-EditAccountForm>fieldset legend{font-size:18px;font-weight:600;padding:0 8px}
+.woocommerce-account .woocommerce-EditAccountForm>fieldset .form-row{float:none;width:100%;margin:0 0 18px;padding:0}
+.woocommerce-account .woocommerce-EditAccountForm>fieldset .form-row:last-child{margin-bottom:0}
+.woocommerce-account .woocommerce-EditAccountForm .show-password-input{color:var(--text);top:10px}
+.woocommerce-account .woocommerce-EditAccountForm .password-input input{padding-right:48px!important}
+.woocommerce-account .woocommerce-EditAccountForm button[name=save_account_details]{min-height:44px;padding:12px 20px;border-radius:4px;font-size:15px;margin-top:4px}
+:root[data-theme=light] .woocommerce-account .woocommerce-MyAccount-content .woocommerce-EditAccountForm input.input-text{background:#fff;color:#1c263c}
+@media(max-width:650px){.woocommerce-account .woocommerce-MyAccount-content .woocommerce-EditAccountForm{grid-template-columns:minmax(0,1fr);gap:18px}.woocommerce-account .woocommerce-EditAccountForm>fieldset{padding:16px}}
+:root:not([data-theme=light]) .woocommerce-account .woocommerce-EditAccountForm .show-password-input{filter:brightness(0) invert(1)}

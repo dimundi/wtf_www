@@ -1,3 +1,5 @@
+> Aktualizacja 2026-11-20: DEV działa na PHP 8.5.13, WooCommerce 11.3.1 i InPost PL 2.0.0. Baza WooCommerce została zaktualizowana. Szczegóły i kopia: [[test-php-85]]. Wzmianki o PHP 8.4 poniżej opisują wcześniejsze dostosowanie środowiska.
+
 # Lokalne środowisko pod OVH
 
 Uruchomione 27.10.2026 na `http://localhost:8081`. Start nadal przez `deploy/dev/start-dev.bat`.

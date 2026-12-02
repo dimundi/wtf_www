@@ -4,6 +4,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+$completeMediaScript = Join-Path $projectRoot 'local-scripts/one-off/wtf-core/complete-shop-media.php'
+if (!(Test-Path -LiteralPath $completeMediaScript -PathType Leaf)) {
+    throw 'Brak lokalnego skryptu local-scripts/one-off/wtf-core/complete-shop-media.php. Odtworz go z lokalnej kopii narzedzi importu przed uruchomieniem.'
+}
 function Invoke-ShopDocker([string[]]$Arguments) {
     & docker @Arguments
     if ($LASTEXITCODE -ne 0) { throw ('Docker: ' + $Arguments[0] + ' nie powiodlo sie.') }
@@ -49,7 +53,12 @@ foreach ($product in $export.products) {
     }
 }
 foreach ($script in @('setup-shop.php','import-shop.php','complete-shop-media.php','setup-shop-elekt.php','setup-product-elekt.php','verify-shop.php')) {
-    Invoke-ShopDocker -Arguments @('exec', $TargetContainer, 'wp', 'eval-file', ('wp-content/plugins/wtf-core/' + $script), '--allow-root')
+    $scriptPath = 'wp-content/plugins/wtf-core/' + $script
+    if ($script -eq 'complete-shop-media.php') {
+        $scriptPath = '/tmp/wtf-complete-shop-media.php'
+        Invoke-ShopDocker -Arguments @('cp', $completeMediaScript, ($TargetContainer + ':' + $scriptPath))
+    }
+    Invoke-ShopDocker -Arguments @('exec', $TargetContainer, 'wp', 'eval-file', $scriptPath, '--allow-root')
 }
 Invoke-ShopDocker -Arguments @('exec', $TargetContainer, 'wp', 'rewrite', 'flush', '--allow-root')
 Copy-Item (Join-Path $staging 'id-map.json') (Join-Path $projectRoot 'wtfDoc/sklep/mapowanie-produktow.json')
